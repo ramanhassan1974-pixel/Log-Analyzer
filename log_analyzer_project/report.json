@@ -1,0 +1,193 @@
+{
+  "summary": {
+    "total_lines": 11,
+    "total_findings": 12,
+    "categories": {
+      "authentication_failed": 3,
+      "invalid_user": 1,
+      "privileged_command": 1,
+      "privilege_escalation": 1,
+      "system_error": 1,
+      "web_attack": 2,
+      "malware_indicator": 1,
+      "service_failure": 1,
+      "brute_force_suspected": 1
+    },
+    "severities": {
+      "medium": 6,
+      "low": 1,
+      "high": 4,
+      "critical": 1
+    },
+    "top_ips": [
+      {
+        "ip": "203.0.113.10",
+        "count": 3
+      },
+      {
+        "ip": "192.0.2.44",
+        "count": 2
+      },
+      {
+        "ip": "198.51.100.55",
+        "count": 1
+      },
+      {
+        "ip": "45.9.148.7",
+        "count": 1
+      }
+    ],
+    "top_users": [
+      {
+        "user": "admin",
+        "count": 3
+      },
+      {
+        "user": "test",
+        "count": 1
+      }
+    ],
+    "repeated_errors": [],
+    "recommendations": [
+      "Vérifier les IP avec plusieurs échecs de connexion et envisager un blocage temporaire (fail2ban, firewall, WAF).",
+      "Contrôler les permissions sudo/su et auditer les comptes concernés par les tentatives d'élévation de privilèges.",
+      "Inspecter les logs applicatifs et activer des règles de filtrage contre les requêtes malveillantes (WAF, validation d'entrée).",
+      "Isoler immédiatement la machine ou le service concerné et lancer une investigation de compromission."
+    ]
+  },
+  "findings": [
+    {
+      "line_number": 10,
+      "timestamp": "2026-03-09 10:16:15",
+      "severity": "critical",
+      "category": "malware_indicator",
+      "pattern": "malware_keyword",
+      "description": "Indicateur textuel de malware ou de C2 détecté.",
+      "ip": "45.9.148.7",
+      "user": null,
+      "raw_line": "Mar 09 10:16:15 agent edr[9001]: malware detected - reverse shell beacon to 45.9.148.7"
+    },
+    {
+      "line_number": null,
+      "timestamp": null,
+      "severity": "high",
+      "category": "brute_force_suspected",
+      "pattern": "failed_login_threshold",
+      "description": "3 échecs de connexion depuis la même IP.",
+      "ip": "203.0.113.10",
+      "user": null,
+      "raw_line": "Agrégation: 3 échecs depuis 203.0.113.10"
+    },
+    {
+      "line_number": 9,
+      "timestamp": "2026-03-09 10:16:05",
+      "severity": "high",
+      "category": "web_attack",
+      "pattern": "web_path_traversal",
+      "description": "Tentative probable de directory traversal détectée.",
+      "ip": "192.0.2.44",
+      "user": null,
+      "raw_line": "Mar 09 10:16:05 app web[5522]: GET /../../etc/passwd HTTP/1.1 404 - 192.0.2.44"
+    },
+    {
+      "line_number": 8,
+      "timestamp": "2026-03-09 10:16:02",
+      "severity": "high",
+      "category": "web_attack",
+      "pattern": "web_sql_injection",
+      "description": "Motif ressemblant à une injection SQL détecté.",
+      "ip": "192.0.2.44",
+      "user": null,
+      "raw_line": "Mar 09 10:16:02 app web[5521]: GET /index.php?id=1 UNION SELECT password FROM users HTTP/1.1 200 - 192.0.2.44"
+    },
+    {
+      "line_number": 6,
+      "timestamp": "2026-03-09 10:14:02",
+      "severity": "high",
+      "category": "privilege_escalation",
+      "pattern": "sudoers_violation",
+      "description": "Tentative de privilège sudo non autorisée.",
+      "ip": null,
+      "user": null,
+      "raw_line": "Mar 09 10:14:02 server sudo: user guest is not in the sudoers file.  This incident will be reported."
+    },
+    {
+      "line_number": 11,
+      "timestamp": "2026-03-09 10:16:20",
+      "severity": "medium",
+      "category": "service_failure",
+      "pattern": "service_failure",
+      "description": "Échec ou crash d'un service détecté.",
+      "ip": null,
+      "user": null,
+      "raw_line": "Mar 09 10:16:20 systemd[1]: backup.service failed with result 'exit-code'"
+    },
+    {
+      "line_number": 7,
+      "timestamp": "2026-03-09 10:15:30",
+      "severity": "medium",
+      "category": "system_error",
+      "pattern": "kernel_error",
+      "description": "Erreur critique du noyau détectée.",
+      "ip": null,
+      "user": null,
+      "raw_line": "Mar 09 10:15:30 server kernel: general protection fault ip:7f2a0000 sp:7ffc0000 error:0 in nginx[400000+1a000]"
+    },
+    {
+      "line_number": 4,
+      "timestamp": "2026-03-09 10:12:01",
+      "severity": "medium",
+      "category": "invalid_user",
+      "pattern": "invalid_user",
+      "description": "Tentative de connexion avec un utilisateur invalide.",
+      "ip": "198.51.100.55",
+      "user": "test",
+      "raw_line": "Mar 09 10:12:01 server sshd[12348]: Invalid user test from 198.51.100.55 port 51500"
+    },
+    {
+      "line_number": 3,
+      "timestamp": "2026-03-09 10:11:14",
+      "severity": "medium",
+      "category": "authentication_failed",
+      "pattern": "failed_password",
+      "description": "Échec d'authentification SSH détecté.",
+      "ip": "203.0.113.10",
+      "user": "admin",
+      "raw_line": "Mar 09 10:11:14 server sshd[12347]: Failed password for invalid user admin from 203.0.113.10 port 51424 ssh2"
+    },
+    {
+      "line_number": 2,
+      "timestamp": "2026-03-09 10:11:13",
+      "severity": "medium",
+      "category": "authentication_failed",
+      "pattern": "failed_password",
+      "description": "Échec d'authentification SSH détecté.",
+      "ip": "203.0.113.10",
+      "user": "admin",
+      "raw_line": "Mar 09 10:11:13 server sshd[12346]: Failed password for invalid user admin from 203.0.113.10 port 51423 ssh2"
+    },
+    {
+      "line_number": 1,
+      "timestamp": "2026-03-09 10:11:12",
+      "severity": "medium",
+      "category": "authentication_failed",
+      "pattern": "failed_password",
+      "description": "Échec d'authentification SSH détecté.",
+      "ip": "203.0.113.10",
+      "user": "admin",
+      "raw_line": "Mar 09 10:11:12 server sshd[12345]: Failed password for invalid user admin from 203.0.113.10 port 51422 ssh2"
+    },
+    {
+      "line_number": 5,
+      "timestamp": "2026-03-09 10:13:44",
+      "severity": "low",
+      "category": "privileged_command",
+      "pattern": "sudo_command",
+      "description": "Commande exécutée avec sudo.",
+      "ip": null,
+      "user": null,
+      "raw_line": "Mar 09 10:13:44 server sudo:  raman : TTY=pts/0 ; PWD=/home/raman ; USER=root ; COMMAND=/usr/bin/apt update"
+    }
+  ],
+  "file": "samples\\system_sample.log"
+}

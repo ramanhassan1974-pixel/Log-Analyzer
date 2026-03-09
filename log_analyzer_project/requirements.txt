@@ -1,0 +1,2 @@
+# Aucune dépendance externe requise pour exécuter le projet.
+# Ce fichier existe pour garder une structure GitHub propre.
